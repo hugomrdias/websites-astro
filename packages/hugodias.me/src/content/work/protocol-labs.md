@@ -3,7 +3,12 @@ company: 'Protocol Labs'
 role: 'Software Engineer'
 dateStart: '2018-03-01'
 dateEnd: '2023-02-01'
-images: ['./images/protocol-labs.png','./images/nft-storage.png', './images/web3-storage.png']
+images:
+  [
+    './images/protocol-labs.png',
+    './images/nft-storage.png',
+    './images/web3-storage.png',
+  ]
 website: 'https://protocol.ai'
 ---
 

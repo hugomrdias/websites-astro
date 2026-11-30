@@ -50,7 +50,11 @@ You can install and use filsnap using the Metamask provider.
 import { FilsnapAdapter, getProvider } from 'filsnap-adapter'
 
 const provider = await getProvider()
-const snap = await FilsnapAdapter.connect({ provider, snapId: 'npm:filsnap', config: { network: 'testnet' } })
+const snap = await FilsnapAdapter.connect({
+  provider,
+  snapId: 'npm:filsnap',
+  config: { network: 'testnet' },
+})
 
 const { error, result } = await snap.getAddress()
 if (error) {

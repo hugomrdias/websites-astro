@@ -1,40 +1,40 @@
 packages:
   - packages/*
 catalog:
-  '@astrojs/check': ^0.9.10
-  '@astrojs/mdx': ^8.1.0
-  '@astrojs/react': ^7.1.0
-  '@astrojs/sitemap': ^3.7.4
-  '@astrojs/ts-plugin': ^1.10.12
-  '@biomejs/biome': 2.5.15
-  '@iconify-json/lucide': ^1.2.145
+  '@astrojs/check': ^0.9.12
+  '@astrojs/mdx': ^8.1.6
+  '@astrojs/react': ^7.1.9
+  '@astrojs/sitemap': ^3.7.6
+  '@astrojs/ts-plugin': ^1.11.0
+  '@biomejs/biome': 2.6.9
+  '@iconify-json/lucide': ^1.2.161
   '@types/hast': ^3.0.5
   '@types/mdast': ^4.0.4
   '@types/mdx': ^2.0.14
   '@types/node': ^24.13.5
-  '@types/react': ^19.3.0
+  '@types/react': ^19.3.3
   '@types/react-dom': ^19.3.0
   '@vite-pwa/assets-generator': ^2.0.0
-  '@yeskunall/astro-umami': 0.0.9
-  astro: ^7.4.0
+  '@yeskunall/astro-umami': 0.0.10
+  astro: ^7.4.13
   astro-icon: ^1.2.0
-  cuer: ^0.0.3
-  hast-util-from-html: ^2.0.3
-  hast-util-select: ^6.0.4
-  hast-util-to-mdast: ^10.1.2
+  cuer: ^0.0.4
+  hast-util-from-html: ^2.1.0
+  hast-util-select: ^6.0.5
+  hast-util-to-mdast: ^10.1.4
   hast-util-to-string: ^3.0.1
   mdast-util-gfm-strikethrough: ^2.0.1
-  mdast-util-gfm-table: ^2.0.0
-  mdast-util-to-markdown: ^2.2.0
+  mdast-util-gfm-table: ^2.0.1
+  mdast-util-to-markdown: ^2.2.5
   modern-normalize: ^3.0.1
-  prettier: 3.9.10
-  prettier-plugin-astro: ^1.1.1
+  prettier: 3.10.1
+  prettier-plugin-astro: ^1.1.2
   react: ^19.3.1
   react-dom: ^19.3.1
-  sharp: ^0.35.5
+  sharp: ^0.35.6
   typescript: 6.0.3
-  vcard-creator: ^1.0.0
-  wrangler: ^4.151.1
+  vcard-creator: ^1.1.0
+  wrangler: ^4.169.0
 allowBuilds:
   esbuild: true
   sharp: true

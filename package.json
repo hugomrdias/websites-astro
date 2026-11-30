@@ -20,8 +20,8 @@
     "build": "turbo run build",
     "lint": "turbo run lint",
     "test": "turbo run test",
-    "format": "biome format --write . && prettier --write '**/*.{astro,yml}' --ignore-path .gitignore",
-    "format:check": "biome format . && prettier --check '**/*.{astro,yml}' --ignore-path .gitignore",
+    "format": "biome format --write . && prettier --write '**/*.astro' --ignore-path .gitignore",
+    "format:check": "biome format . && prettier --check '**/*.astro' --ignore-path .gitignore",
     "clean": "rm -rf node_modules pnpm-lock.yaml .turbo packages/*/{pnpm-lock.yaml,.astro,.turbo,dist,node_modules}"
   },
   "devDependencies": {
@@ -30,7 +30,7 @@
     "depcheck": "^1.4.7",
     "prettier": "catalog:",
     "prettier-plugin-astro": "catalog:",
-    "turbo": "^2.11.9",
+    "turbo": "^2.11.13",
     "typescript": "catalog:",
     "wrangler": "catalog:"
   }
