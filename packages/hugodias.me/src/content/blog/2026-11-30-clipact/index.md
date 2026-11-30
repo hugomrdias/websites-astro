@@ -25,7 +25,7 @@ The result envelope is closed and has three possible keys:
 
 Every result has `data` or `error`, and never both. There is no `ok` field because a second status field can disagree with the payload. A failed command returns no `data` either, so recovery context belongs in `error.details` and `next`.
 
-Exit codes follow the same split. A command exits `0` when the result has `data` and `1` when the result has `error`. Agent shell runners show exit codes as bare numbers and do not map them to meanings. The JSON result already carries the error code. Using only `0` and `1` also avoids exit `2`, which Claude Code hooks treat as a signal to block an action. When a signal interrupts a command, clipact writes the error result and then re-raises the signal so the shell sees `128 + N`.
+Exit codes follow the same split. A command exits `0` when the result has `data` and `1` when the result has `error`. Agent shell runners show exit codes as bare numbers and do not map them to meanings. The JSON result already carries the error code. Using only `0` and `1` also avoids exit `2`, which Claude Code hooks treat as a signal to block an action. When a signal aborts `ctx.signal` and the handler rejects, clipact writes the error result and re-raises the signal so the shell sees `128 + N`.
 
 Each entry in `next` marks `by` as `agent` or `user`. An agent can run a `by: "agent"` command itself. A `by: "user"` step tells the agent to stop and ask a human to sign in, approve spending, confirm a deletion, or change external state. Here is a failure from the [launchpad example](https://github.com/hugomrdias/agents/tree/main/examples/launchpad) when a domain needs a DNS record, formatted across lines:
 
@@ -156,14 +156,21 @@ export const put = defineCommand({
 // commands/put.run.ts
 import { CliError, defineHandler } from 'clipact'
 import { put } from './put.js'
+import { upload } from './sdk.js'
 
 export default defineHandler(put, async (ctx) => {
-  const { path, copies } = ctx.input
+  const { path, copies, network, privateKey } = ctx.input
   if (ctx.dryRun) {
     return ctx.ok({ ref: 'dry-run', url: 'https://example.com/dry-run' })
   }
   ctx.progress({ phase: 'upload', message: `Uploading ${path}` })
-  const ref = await upload(path, copies, { signal: ctx.signal })
+  const ref = await upload({
+    path,
+    copies,
+    network,
+    privateKey,
+    signal: ctx.signal,
+  })
   if (!ref) {
     throw new CliError({
       code: 'insufficient_funds',
@@ -189,7 +196,7 @@ clipact parses arguments with `node:util` `parseArgs` instead of Commander, Stri
 
 ## Long-running work, signals, and startup speed
 
-Long-running commands must survive interruption. `ctx.checkpoint({ id, next })` prints the job ID to stderr before side effects start, so the ID appears in the output even if SIGKILL arrives 50 ms later. On the first SIGINT, SIGTERM, or SIGHUP, clipact aborts `ctx.signal`, writes an `interrupted` result with the checkpoint's `next` steps, and re-raises the signal so the shell sees `130`, `143`, or `129`.
+Long-running commands must survive interruption. `ctx.checkpoint({ id, next })` prints the job ID to stderr before side effects start, so the ID appears in the output even if SIGKILL arrives 50 ms later. On the first SIGINT, SIGTERM, or SIGHUP, clipact aborts `ctx.signal`. Pass `ctx.signal` to SDK calls, `fetch`, timers, and child processes. When the handler rejects after that abort, clipact writes an `interrupted` result with the checkpoint's `next` steps and re-raises the signal so the shell sees `130`, `143`, or `129`. A handler that ignores `ctx.signal` can keep running until SIGKILL arrives without writing a result.
 
 Handlers report state changes with `ctx.progress({ phase, message })`. In human mode on a TTY, clipact rewrites one status line. In machine mode or under an agent, it writes each event as a plain stderr line. When stderr stays quiet for 15 seconds, clipact repeats the latest event with elapsed time, then repeats it every 30 seconds until new output arrives. Those lines keep inactivity timers from stopping long runs, such as Gemini CLI's 300-second quiet timeout, so handlers do not run timers of their own.
 
@@ -209,7 +216,7 @@ A static import loads before `enableCompileCache()` runs, so the dynamic `import
 
 Beyond routing and validation, clipact ships four services that most agent-facing CLIs rebuild:
 
-- **Bundled Agent Skills.** Point `skills` at a directory of `<name>/SKILL.md` files to get `skills install`, `skills status`, and `skills uninstall`. `install` copies skills to `.agents/skills/` and `.claude/skills/`, writes a `.clipact.json` SHA-256 manifest, and refuses to overwrite local edits, unmanaged directories, or symbolic links without `--force`. In human mode, a version mismatch prints a one-line update notice on stderr.
+- **Bundled Agent Skills.** Point `skills` at a directory of `<name>/SKILL.md` files to get `skills install`, `skills status`, and `skills uninstall`. `install` copies skills to `.agents/skills/` and `.claude/skills/`, writes a `.clipact.json` SHA-256 manifest, and fails with `skill_conflict` on local edits or unmanaged directories unless you pass `--force`. It never writes through symbolic links, even with `--force`. In human mode, a version mismatch prints a one-line update notice on stderr.
 - **Globals and per-CLI storage.** `defineGlobals` declares environment-only settings read in handlers with `globals.get(ctx)`, validated before command input and published in `schema --list`. `ctx.dir()` creates one platform data folder with mode `0700` on first use, and `ctx.storage()` reports where the folder came from. `defineStore` stores `config.json` through `iso-conf` with atomic `0600` locked writes, and `<PREFIX>_CONFIG_DIR` moves the folder.
 - **Detached usage telemetry.** Point `telemetry.sender` at a module URL to send usage events from a detached, unref'd Node.js process after the result is written, with a 10-second abort timeout. Events record the command path, flag names without values, error code, duration, runtime environment, and detected agent. `DO_NOT_TRACK`, `<PREFIX>_TELEMETRY=0`, `telemetry disable`, and `CODEX_SANDBOX_NETWORK_DISABLED` disable telemetry, and `<PREFIX>_TELEMETRY=log` prints events to stderr instead.
 - **Contract tests.** `clipact/testing` exports `invoke`, `exec`, `assertContract`, `assertDefinitions`, and `schemas`. `invoke` runs in process with an empty environment so your session's `CLAUDECODE` variable cannot affect tests, and enables strict mode by default. Strict mode turns schema mismatches on `data`, undeclared error codes, invalid `error.details`, and `retryable: true` on non-idempotent commands into `internal_error` failures.
