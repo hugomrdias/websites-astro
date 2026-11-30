@@ -144,6 +144,7 @@ jobs:
         with:
           pattern: preview-*
           path: previews
+          merge-multiple: true
       - name: Upsert pull request comment
         env:
           GH_TOKEN: ${{ github.token }}
@@ -160,7 +161,7 @@ jobs:
             echo '| Site | Preview | This commit |'
             echo '| --- | --- | --- |'
             for site in $(jq -r '.[]' <<< "$SITES"); do
-              file="previews/preview-$site/preview.json"
+              file="previews/preview-$site.json"
               if [ -f "$file" ]; then
                 jq -r '"| \(.site) | \(.url) | \(.deployment_url) |"' "$file"
               else

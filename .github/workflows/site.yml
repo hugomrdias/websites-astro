@@ -124,9 +124,9 @@ jobs:
           pnpm run wrangler:preview --name "$PREVIEW_NAME" --message "$PREVIEW_MESSAGE"
           jq -c --arg site "$SITE" 'select(.type == "preview")
             | {site: $site, url: .preview_urls[0], deployment_url: .deployment_urls[0]}' \
-            "$WRANGLER_OUTPUT_FILE_PATH" > "$RUNNER_TEMP/preview.json"
-          cat "$RUNNER_TEMP/preview.json"
-          url=$(jq -r '.url // empty' "$RUNNER_TEMP/preview.json")
+            "$WRANGLER_OUTPUT_FILE_PATH" > "$RUNNER_TEMP/preview-$SITE.json"
+          cat "$RUNNER_TEMP/preview-$SITE.json"
+          url=$(jq -r '.url // empty' "$RUNNER_TEMP/preview-$SITE.json")
           if [ -z "$url" ]; then
             echo "::error::Preview has no URL. Enable preview_urls on the top-level Worker in wrangler.jsonc and deploy that Worker."
             exit 1
@@ -135,5 +135,5 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: preview-${{ inputs.site }}
-          path: ${{ runner.temp }}/preview.json
+          path: ${{ runner.temp }}/preview-${{ inputs.site }}.json
           retention-days: 1
