@@ -92,7 +92,7 @@ type Props = {
   title?: string
 }
 
-let { id, text, title, aboveTheFold, ...rest } = Astro.props
+const { id, text, title, aboveTheFold, ...rest } = Astro.props
 const [type, selector] = id.split(':')
 
 let _img = ''

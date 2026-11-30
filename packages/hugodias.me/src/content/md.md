@@ -136,11 +136,11 @@ Hello this is a badge :badge[New]
 ### Figure and other
 
 :::div{.Lightbox style="max-width: 100px; border-radius: 8px; border: 1px solid var(--border);"}
-![A starry night sky.](../images/ucan.png 'UCAN logo')
+![A starry night sky.](../images/ucan.png "UCAN logo")
 :::
 
 :::image-figure
-![A starry night sky.](../images//lighthouse.png 'UCAN logo')
+![A starry night sky.](../images//lighthouse.png "UCAN logo")
 :::
 
 ## Code

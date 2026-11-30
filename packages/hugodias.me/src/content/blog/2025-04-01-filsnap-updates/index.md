@@ -11,7 +11,7 @@ The landscape of web3 interaction is evolving, and with the latest updates to th
 
 <figure class="Lightbox">
 
-![Filsnap UI](./ui2.png 'Filsnap UI')
+![Filsnap UI](./ui2.png "Filsnap UI")
 
 <figcaption>
   Filsnap UI
@@ -22,20 +22,20 @@ The Metamask Extension has been enhanced with a brand-new interactive UI, placin
 
 <figure class="Lightbox" style="margin: 20px auto; max-width: 200px;">
 
-![Filsnap Homepage](./homepage2.gif 'Filsnap Homepage')
+![Filsnap Homepage](./homepage2.gif "Filsnap Homepage")
 
 <figcaption>
   Filsnap Homepage
 </figcaption>
 </figure>
 
-
 ## Transaction & Signature Insights
+
 Beyond streamlined account management, Filsnap is also taking significant strides in providing users with greater transparency. The platform now boasts support for multiple insights, shedding light on both your transactions and signature requests. But the journey doesn't end there. The team is actively seeking collaborations with other projects to enrich these insights with even more Filecoin-specific details. If you're involved in building with smart contracts, crafting custom signatures, or developing unique transaction flows, your input is invaluable! Join the discussion on [Github](https://github.com/filecoin-project/filsnap/discussions/338) and help shape the future of transaction understanding. For those eager to delve deeper, the Metamask documentation offers comprehensive resources on [Transaction Insights](https://docs.metamask.io/snaps/features/transaction-insights/) and [Signature Insights](https://docs.metamask.io/snaps/features/signature-insights/).
 
 <figure class="Lightbox" style="margin: 20px auto; max-width: 200px;">
 
-![Transaction Insights for FilForwarder calls](./insights.png 'Transaction Insights for FilForwarder calls')
+![Transaction Insights for FilForwarder calls](./insights.png "Transaction Insights for FilForwarder calls")
 
 <figcaption>
     Transaction Insights for FilForwarder calls
@@ -48,7 +48,7 @@ The companion dapp, [filsnap.dev](https://filsnap.dev), has also undergone a rem
 
 <figure class="Lightbox">
 
-![filsnap.dev](./filsnap.png 'filsnap.dev')
+![filsnap.dev](./filsnap.png "filsnap.dev")
 
 <figcaption>
     filsnap.dev

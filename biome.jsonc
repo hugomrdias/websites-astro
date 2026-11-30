@@ -1,9 +1,11 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
     "includes": [
       "**",
+      "!.agents/skills",
+      "!.claude/skills",
       "!**/public",
       "!**/worker-configuration.d.ts",
       "!**/*.svg"
@@ -30,6 +32,12 @@
     // Prettier formats .astro files: Biome's HTML formatter can change
     // whitespace that Astro renders.
     "formatter": { "enabled": false }
+  },
+  "markdown": {
+    "parser": { "frontmatter": true }
+  },
+  "yaml": {
+    "formatter": { "quoteStyle": "single" }
   },
   "linter": {
     "rules": {
