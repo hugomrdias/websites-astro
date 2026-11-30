@@ -4,6 +4,7 @@
   "files": {
     "includes": [
       "**",
+      "!.agents/skills",
       "!.claude/skills",
       "!**/public",
       "!**/worker-configuration.d.ts",
