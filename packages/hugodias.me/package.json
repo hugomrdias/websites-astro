@@ -55,7 +55,7 @@
     "@types/react-dom": "catalog:",
     "@vite-pwa/assets-generator": "catalog:",
     "astro-embed": "^0.14.0",
-    "filsnap-adapter": "3.3.10",
+    "filsnap-adapter": "3.2.0",
     "github-slugger": "^2.0.0",
     "hast-util-from-html": "catalog:",
     "hast-util-select": "catalog:",
